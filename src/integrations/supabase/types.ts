@@ -22,6 +22,7 @@ export type Database = {
           id: string
           patient_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event_type?: string
@@ -55,6 +56,7 @@ export type Database = {
           patient_id: string
           sender_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -89,6 +91,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           admin_user_id?: string | null
           created_at?: string
@@ -113,6 +116,7 @@ export type Database = {
           id: string
           module_id: string
         }
+        ComputedFields: never
         Insert: {
           enabled_at?: string
           enabled_by?: string | null
@@ -152,6 +156,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           admin_user_id?: string | null
           created_at?: string
@@ -176,6 +181,7 @@ export type Database = {
           id: string
           patient_id: string
         }
+        ComputedFields: never
         Insert: {
           assigned_at?: string
           assigned_by?: string | null
@@ -216,6 +222,7 @@ export type Database = {
           revoked_by: string | null
           token: string
         }
+        ComputedFields: never
         Insert: {
           company_id?: string | null
           created_at?: string
@@ -279,6 +286,7 @@ export type Database = {
           module_id: string
           patient_id: string
         }
+        ComputedFields: never
         Insert: {
           assigned_at?: string
           assigned_by?: string | null
@@ -323,6 +331,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           hospital_id?: string | null
@@ -365,6 +374,7 @@ export type Database = {
           is_ai_answer: boolean | null
           patient_id: string
         }
+        ComputedFields: never
         Insert: {
           answer?: string | null
           answered_at?: string | null
@@ -409,6 +419,7 @@ export type Database = {
           registered_by: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           hospital_id: string
@@ -451,6 +462,7 @@ export type Database = {
           name: string
           slug: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -477,6 +489,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
@@ -500,6 +513,7 @@ export type Database = {
           video_title: string
           watched_seconds: number
         }
+        ComputedFields: never
         Insert: {
           completion_percent?: number
           created_at?: string
@@ -547,6 +561,7 @@ export type Database = {
           updated_at: string
           video_url: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
