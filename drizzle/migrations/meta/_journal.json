@@ -8,6 +8,13 @@
       "when": 1796130960291,
       "tag": "0000_restrict_therapy_modules_read",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796225082877,
+      "tag": "0001_fase1_cuidados_pos_alta",
+      "breakpoints": true
     }
   ]
 }

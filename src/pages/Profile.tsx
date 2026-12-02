@@ -155,7 +155,7 @@ const Profile = () => {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="tipo_sonda" className="text-foreground">Tipo de sonda</Label>
+              <Label htmlFor="tipo_sonda" className="text-foreground">Tipo de sonda (se houver)</Label>
               <Select
                 value={profile.tipo_sonda}
                 onValueChange={(v) => setProfile({ ...profile, tipo_sonda: v })}

@@ -47,6 +47,459 @@ export type Database = {
           },
         ]
       }
+      care_item_logs: {
+        Row: {
+          actual_at: string | null
+          care_item_id: string
+          created_at: string
+          created_by: string
+          hospital_id: string
+          id: string
+          note: string | null
+          patient_id: string
+          schedule_id: string | null
+          scheduled_for: string
+          status: string
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          actual_at?: string | null
+          care_item_id: string
+          created_at?: string
+          created_by?: string
+          hospital_id: string
+          id?: string
+          note?: string | null
+          patient_id: string
+          schedule_id?: string | null
+          scheduled_for: string
+          status: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          actual_at?: string | null
+          care_item_id?: string
+          created_at?: string
+          created_by?: string
+          hospital_id?: string
+          id?: string
+          note?: string | null
+          patient_id?: string
+          schedule_id?: string | null
+          scheduled_for?: string
+          status?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "care_item_logs_care_item_id_fkey"
+            columns: ["care_item_id"]
+            isOneToOne: false
+            referencedRelation: "care_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "care_item_logs_hospital_id_fkey"
+            columns: ["hospital_id"]
+            isOneToOne: false
+            referencedRelation: "hospitals"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "care_item_logs_schedule_id_fkey"
+            columns: ["schedule_id"]
+            isOneToOne: false
+            referencedRelation: "care_item_schedules"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      care_item_schedules: {
+        Row: {
+          care_item_id: string
+          created_at: string
+          created_by: string
+          fixed_time: string | null
+          hospital_id: string
+          id: string
+          interval_hours: number | null
+          patient_id: string
+          timezone: string
+          updated_at: string
+          updated_by: string | null
+          weekdays: number[]
+        }
+        ComputedFields: never
+        Insert: {
+          care_item_id: string
+          created_at?: string
+          created_by?: string
+          fixed_time?: string | null
+          hospital_id: string
+          id?: string
+          interval_hours?: number | null
+          patient_id: string
+          timezone?: string
+          updated_at?: string
+          updated_by?: string | null
+          weekdays?: number[]
+        }
+        Update: {
+          care_item_id?: string
+          created_at?: string
+          created_by?: string
+          fixed_time?: string | null
+          hospital_id?: string
+          id?: string
+          interval_hours?: number | null
+          patient_id?: string
+          timezone?: string
+          updated_at?: string
+          updated_by?: string | null
+          weekdays?: number[]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "care_item_schedules_care_item_id_fkey"
+            columns: ["care_item_id"]
+            isOneToOne: false
+            referencedRelation: "care_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "care_item_schedules_hospital_id_fkey"
+            columns: ["hospital_id"]
+            isOneToOne: false
+            referencedRelation: "hospitals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      care_items: {
+        Row: {
+          care_plan_id: string
+          continuous_use: boolean
+          created_at: string
+          created_by: string
+          dose: string | null
+          end_date: string | null
+          hospital_id: string
+          id: string
+          instructions: string | null
+          item_type: string
+          location: string | null
+          material: string | null
+          module_id: string | null
+          patient_id: string
+          route: string | null
+          start_date: string
+          status: string
+          title: string
+          updated_at: string
+          updated_by: string | null
+          warning_signs: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          care_plan_id: string
+          continuous_use?: boolean
+          created_at?: string
+          created_by?: string
+          dose?: string | null
+          end_date?: string | null
+          hospital_id: string
+          id?: string
+          instructions?: string | null
+          item_type: string
+          location?: string | null
+          material?: string | null
+          module_id?: string | null
+          patient_id: string
+          route?: string | null
+          start_date: string
+          status?: string
+          title: string
+          updated_at?: string
+          updated_by?: string | null
+          warning_signs?: string | null
+        }
+        Update: {
+          care_plan_id?: string
+          continuous_use?: boolean
+          created_at?: string
+          created_by?: string
+          dose?: string | null
+          end_date?: string | null
+          hospital_id?: string
+          id?: string
+          instructions?: string | null
+          item_type?: string
+          location?: string | null
+          material?: string | null
+          module_id?: string | null
+          patient_id?: string
+          route?: string | null
+          start_date?: string
+          status?: string
+          title?: string
+          updated_at?: string
+          updated_by?: string | null
+          warning_signs?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "care_items_care_plan_id_fkey"
+            columns: ["care_plan_id"]
+            isOneToOne: false
+            referencedRelation: "care_plans"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "care_items_hospital_id_fkey"
+            columns: ["hospital_id"]
+            isOneToOne: false
+            referencedRelation: "hospitals"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "care_items_module_id_fkey"
+            columns: ["module_id"]
+            isOneToOne: false
+            referencedRelation: "therapy_modules"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      care_plan_template_items: {
+        Row: {
+          continuous_use: boolean
+          created_at: string
+          created_by: string
+          default_duration_days: number | null
+          default_start_offset_days: number
+          dose: string | null
+          id: string
+          instructions: string | null
+          item_type: string
+          location: string | null
+          material: string | null
+          module_id: string | null
+          route: string | null
+          sort_order: number
+          template_id: string
+          title: string
+          updated_at: string
+          updated_by: string | null
+          warning_signs: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          continuous_use?: boolean
+          created_at?: string
+          created_by?: string
+          default_duration_days?: number | null
+          default_start_offset_days?: number
+          dose?: string | null
+          id?: string
+          instructions?: string | null
+          item_type: string
+          location?: string | null
+          material?: string | null
+          module_id?: string | null
+          route?: string | null
+          sort_order?: number
+          template_id: string
+          title: string
+          updated_at?: string
+          updated_by?: string | null
+          warning_signs?: string | null
+        }
+        Update: {
+          continuous_use?: boolean
+          created_at?: string
+          created_by?: string
+          default_duration_days?: number | null
+          default_start_offset_days?: number
+          dose?: string | null
+          id?: string
+          instructions?: string | null
+          item_type?: string
+          location?: string | null
+          material?: string | null
+          module_id?: string | null
+          route?: string | null
+          sort_order?: number
+          template_id?: string
+          title?: string
+          updated_at?: string
+          updated_by?: string | null
+          warning_signs?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "care_plan_template_items_module_id_fkey"
+            columns: ["module_id"]
+            isOneToOne: false
+            referencedRelation: "therapy_modules"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "care_plan_template_items_template_id_fkey"
+            columns: ["template_id"]
+            isOneToOne: false
+            referencedRelation: "care_plan_templates"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      care_plan_templates: {
+        Row: {
+          created_at: string
+          created_by: string
+          description: string | null
+          discharge_type: string
+          hospital_id: string
+          id: string
+          is_active: boolean
+          name: string
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string
+          description?: string | null
+          discharge_type: string
+          hospital_id: string
+          id?: string
+          is_active?: boolean
+          name: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          description?: string | null
+          discharge_type?: string
+          hospital_id?: string
+          id?: string
+          is_active?: boolean
+          name?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "care_plan_templates_hospital_id_fkey"
+            columns: ["hospital_id"]
+            isOneToOne: false
+            referencedRelation: "hospitals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      care_plans: {
+        Row: {
+          created_at: string
+          created_by: string
+          discharge_date: string
+          hospital_id: string
+          id: string
+          notes: string | null
+          patient_id: string
+          status: string
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string
+          discharge_date: string
+          hospital_id: string
+          id?: string
+          notes?: string | null
+          patient_id: string
+          status?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          discharge_date?: string
+          hospital_id?: string
+          id?: string
+          notes?: string | null
+          patient_id?: string
+          status?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "care_plans_hospital_id_fkey"
+            columns: ["hospital_id"]
+            isOneToOne: false
+            referencedRelation: "hospitals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      care_team: {
+        Row: {
+          created_at: string
+          created_by: string
+          hospital_id: string
+          id: string
+          invited_by: string
+          patient_id: string
+          relationship: string
+          updated_at: string
+          updated_by: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string
+          hospital_id: string
+          id?: string
+          invited_by?: string
+          patient_id: string
+          relationship: string
+          updated_at?: string
+          updated_by?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          hospital_id?: string
+          id?: string
+          invited_by?: string
+          patient_id?: string
+          relationship?: string
+          updated_at?: string
+          updated_by?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "care_team_hospital_id_fkey"
+            columns: ["hospital_id"]
+            isOneToOne: false
+            referencedRelation: "hospitals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       chat_messages: {
         Row: {
           content: string
@@ -79,6 +532,163 @@ export type Database = {
             columns: ["hospital_id"]
             isOneToOne: false
             referencedRelation: "hospitals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      consents: {
+        Row: {
+          accepted_at: string
+          created_at: string
+          hospital_id: string | null
+          id: string
+          privacy_version: string
+          terms_version: string
+          user_agent: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          accepted_at?: string
+          created_at?: string
+          hospital_id?: string | null
+          id?: string
+          privacy_version: string
+          terms_version: string
+          user_agent?: string | null
+          user_id: string
+        }
+        Update: {
+          accepted_at?: string
+          created_at?: string
+          hospital_id?: string | null
+          id?: string
+          privacy_version?: string
+          terms_version?: string
+          user_agent?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "consents_hospital_id_fkey"
+            columns: ["hospital_id"]
+            isOneToOne: false
+            referencedRelation: "hospitals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      guide_steps: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          guide_id: string
+          id: string
+          instruction: string
+          step_order: number
+          title: string
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          guide_id: string
+          id?: string
+          instruction: string
+          step_order: number
+          title: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          guide_id?: string
+          id?: string
+          instruction?: string
+          step_order?: number
+          title?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "guide_steps_guide_id_fkey"
+            columns: ["guide_id"]
+            isOneToOne: false
+            referencedRelation: "guides"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      guides: {
+        Row: {
+          content_type: string
+          created_at: string
+          created_by: string | null
+          description: string | null
+          hospital_id: string | null
+          id: string
+          is_active: boolean
+          module_id: string | null
+          responsible: string | null
+          reviewed_on: string | null
+          slug: string
+          title: string
+          updated_at: string
+          updated_by: string | null
+          version: number
+        }
+        ComputedFields: never
+        Insert: {
+          content_type?: string
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          hospital_id?: string | null
+          id?: string
+          is_active?: boolean
+          module_id?: string | null
+          responsible?: string | null
+          reviewed_on?: string | null
+          slug: string
+          title: string
+          updated_at?: string
+          updated_by?: string | null
+          version?: number
+        }
+        Update: {
+          content_type?: string
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          hospital_id?: string | null
+          id?: string
+          is_active?: boolean
+          module_id?: string | null
+          responsible?: string | null
+          reviewed_on?: string | null
+          slug?: string
+          title?: string
+          updated_at?: string
+          updated_by?: string | null
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "guides_hospital_id_fkey"
+            columns: ["hospital_id"]
+            isOneToOne: false
+            referencedRelation: "hospitals"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "guides_module_id_fkey"
+            columns: ["module_id"]
+            isOneToOne: false
+            referencedRelation: "therapy_modules"
             referencedColumns: ["id"]
           },
         ]
@@ -172,6 +782,137 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      incident_reports: {
+        Row: {
+          care_plan_id: string | null
+          created_at: string
+          created_by: string
+          hospital_id: string
+          id: string
+          incident_type: string
+          note: string | null
+          patient_id: string
+          resolved_at: string | null
+          resolved_by: string | null
+          severity: string
+          started_at: string
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          care_plan_id?: string | null
+          created_at?: string
+          created_by?: string
+          hospital_id: string
+          id?: string
+          incident_type: string
+          note?: string | null
+          patient_id: string
+          resolved_at?: string | null
+          resolved_by?: string | null
+          severity?: string
+          started_at: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          care_plan_id?: string | null
+          created_at?: string
+          created_by?: string
+          hospital_id?: string
+          id?: string
+          incident_type?: string
+          note?: string | null
+          patient_id?: string
+          resolved_at?: string | null
+          resolved_by?: string | null
+          severity?: string
+          started_at?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "incident_reports_care_plan_id_fkey"
+            columns: ["care_plan_id"]
+            isOneToOne: false
+            referencedRelation: "care_plans"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "incident_reports_hospital_id_fkey"
+            columns: ["hospital_id"]
+            isOneToOne: false
+            referencedRelation: "hospitals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      patient_checkins: {
+        Row: {
+          alert_flag: boolean
+          care_plan_id: string
+          checkin_day: number
+          completed_at: string | null
+          created_at: string
+          created_by: string
+          due_date: string
+          hospital_id: string
+          id: string
+          patient_id: string
+          responses: NonNullable<Json>
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          alert_flag?: boolean
+          care_plan_id: string
+          checkin_day: number
+          completed_at?: string | null
+          created_at?: string
+          created_by?: string
+          due_date: string
+          hospital_id: string
+          id?: string
+          patient_id: string
+          responses?: NonNullable<Json>
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          alert_flag?: boolean
+          care_plan_id?: string
+          checkin_day?: number
+          completed_at?: string | null
+          created_at?: string
+          created_by?: string
+          due_date?: string
+          hospital_id?: string
+          id?: string
+          patient_id?: string
+          responses?: NonNullable<Json>
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "patient_checkins_care_plan_id_fkey"
+            columns: ["care_plan_id"]
+            isOneToOne: false
+            referencedRelation: "care_plans"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "patient_checkins_hospital_id_fkey"
+            columns: ["hospital_id"]
+            isOneToOne: false
+            referencedRelation: "hospitals"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       patient_homecare: {
         Row: {
@@ -361,6 +1102,49 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      push_subscriptions: {
+        Row: {
+          auth: string
+          created_at: string
+          endpoint: string
+          id: string
+          is_active: boolean
+          last_used_at: string | null
+          p256dh: string
+          platform: string | null
+          updated_at: string
+          user_agent: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          auth: string
+          created_at?: string
+          endpoint: string
+          id?: string
+          is_active?: boolean
+          last_used_at?: string | null
+          p256dh: string
+          platform?: string | null
+          updated_at?: string
+          user_agent?: string | null
+          user_id: string
+        }
+        Update: {
+          auth?: string
+          created_at?: string
+          endpoint?: string
+          id?: string
+          is_active?: boolean
+          last_used_at?: string | null
+          p256dh?: string
+          platform?: string | null
+          updated_at?: string
+          user_agent?: string | null
+          user_id?: string
+        }
+        Relationships: []
       }
       questions: {
         Row: {
@@ -609,6 +1393,14 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      can_access_hospital_content: {
+        Args: { _hospital_id: string }
+        Returns: boolean
+      }
+      can_access_patient_care: {
+        Args: { _hospital_id: string; _patient_id: string }
+        Returns: boolean
+      }
       get_invite_preview: {
         Args: { _token: string }
         Returns: {

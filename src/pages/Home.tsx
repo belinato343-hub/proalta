@@ -1,7 +1,6 @@
 /**
- * Home — Tela inicial do paciente.
- * Exibe uma saudação, alerta de emergência e cards de ação rápida
- * (Vídeos, Checklist, Orientações, Dúvidas).
+ * Home — Tela inicial do paciente após a alta hospitalar.
+ * Exibe saudação, alerta de emergência e atalhos para os cuidados em casa.
  */
 
 import { useNavigate } from "react-router-dom";
@@ -11,7 +10,7 @@ import { PlayCircle, ClipboardCheck, BookOpen, MessageCircle, AlertTriangle } fr
 const actionCards = [
   {
     title: "Assistir Vídeos",
-    description: "Vídeos educativos sobre cuidados com a sonda",
+    description: "Vídeos educativos sobre seus cuidados em casa",
     icon: PlayCircle,
     path: "/biblioteca",
   },
@@ -23,7 +22,7 @@ const actionCards = [
   },
   {
     title: "Orientações",
-    description: "Passo a passo para cada tipo de sonda",
+    description: "Passo a passo para seus cuidados após a alta",
     icon: BookOpen,
     path: "/orientacoes",
   },
@@ -48,7 +47,7 @@ const Home = () => {
           </div>
           <div>
             <h1 className="text-xl font-bold text-foreground">ProAlta</h1>
-            <p className="text-sm text-muted-foreground">Orientação Nutricional</p>
+            <p className="text-sm text-muted-foreground">Cuidados após a alta</p>
           </div>
         </div>
       </div>
@@ -57,7 +56,7 @@ const Home = () => {
       <div className="mb-6 animate-slide-up rounded-xl bg-card p-5 shadow-sm border border-border">
         <p className="text-base font-medium text-foreground">Olá! 👋</p>
         <p className="mt-1 text-sm text-muted-foreground">
-          Aqui você encontra todas as orientações para o cuidado seguro com a sonda e a dieta enteral em casa.
+          Aqui você encontra as orientações da equipe para continuar seus cuidados com segurança em casa.
         </p>
       </div>
 
@@ -67,7 +66,7 @@ const Home = () => {
         <div>
           <p className="text-sm font-medium text-foreground">Atenção</p>
           <p className="text-sm text-muted-foreground">
-            Em caso de febre, vômito ou saída acidental da sonda, procure atendimento médico imediatamente.
+            Em caso de febre alta, falta de ar, sangramento, desmaio ou piora do seu estado, procure atendimento médico imediatamente.
           </p>
         </div>
       </div>
@@ -92,7 +91,7 @@ const Home = () => {
 
       {/* Rodapé com créditos */}
       <p className="mt-8 mb-4 text-center text-xs text-muted-foreground">
-        Conteúdo validado por nutricionistas especializados
+        Conteúdo validado pela equipe de saúde
       </p>
     </div>
   );

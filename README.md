@@ -4,37 +4,37 @@ Projeto: ProAlta
 
  
 
-Aplicativo de Orientações de Alta para Pacientes de Terapia Nutricional
+Aplicativo de Orientações de Alta para Cuidados em Casa
 
  
 
 1. Contextualização
 
-Atualmente, a maioria das orientações de alta relacionadas ao uso de sondas e dietas enterais é realizada de forma presencial, com entrega de instruções orais e materiais impressos. Embora esse processo seja funcional, ele apresenta limitações: tempo gasto nas orientações, dificuldade de revisão em casa e insegurança do cuidador.
+As orientações de alta para medicamentos, curativos, retornos, terapias e outros cuidados domiciliares costumam ser entregues de forma presencial, com instruções orais e materiais impressos. Esse processo apresenta limitações: tempo gasto nas orientações, dificuldade de revisão em casa e insegurança do paciente ou cuidador.
 
  
 
 2. Objetivo Geral
 
-Criar um aplicativo exclusivo, oferecendo orientações de alta, vídeos educativos, instruções passo a passo e um canal seguro para esclarecimento de dúvidas sobre o uso da sonda e dieta enteral no domicílio.
+Oferecer orientações de alta, vídeos educativos, instruções passo a passo e um canal seguro para esclarecer dúvidas sobre os cuidados prescritos pela equipe para o domicílio.
 
  
 
 3. Objetivos Específicos
 
-Padronizar as orientações, reduzir erros, fortalecer vínculo entre equipe e pacientes, disponibilizar conteúdo acessível, diminuir dúvidas recorrentes, aumentar segurança no cuidado domiciliar, evitar reinternação por problemas com a sonda, permitir um giro de leito mais rápido com uma orientação de alta mais ágil e efetiva.
+Padronizar as orientações, reduzir erros, fortalecer o vínculo entre equipe e pacientes, disponibilizar conteúdo acessível, diminuir dúvidas recorrentes, aumentar a segurança no cuidado domiciliar, evitar reinternações e permitir uma orientação de alta mais ágil e efetiva.
 
  
 
 4. Público Alvo
 
-Pacientes em uso de sonda enteral e seus acompanhantes vinculados às instituições parceiras.
+Pacientes em alta hospitalar que precisam de cuidados em casa, além de seus acompanhantes e cuidadores vinculados às instituições parceiras.
 
  
 
 5. Descrição da Solução
 
-O aplicativo reunirá orientações essenciais segmentadas por tipo de sonda e dieta, com:
+O aplicativo reunirá orientações essenciais segmentadas pelas necessidades de cuidado e pelos módulos de terapia, com:
 
 - Biblioteca de vídeos educativos
 
@@ -48,13 +48,13 @@ O aplicativo reunirá orientações essenciais segmentadas por tipo de sonda e d
 
 - Notificações inteligentes
 
-- Conteúdo validado por nutricionistas.
+- Conteúdo validado pela equipe de saúde.
 
  
 
 6. Benefícios Esperados
 
-Redução de retrabalho das equipes de nutrição, maior segurança, menor risco de complicações, redução de ligações, melhoria da satisfação do paciente, redução de custos hospitalares.
+Redução de retrabalho das equipes, maior segurança, menor risco de complicações, redução de ligações, melhoria da satisfação do paciente e redução de custos hospitalares.
 
  
 
@@ -90,13 +90,13 @@ Projeto de Inovação
 
  
 
-Aplicativo ProAlta – Orientação de Alta para Pacientes em Terapia Nutricional
+Aplicativo ProAlta – Orientação de Alta e Cuidados em Casa
 
  
 
 1. Contextualização
 
-A terapia nutricional enteral exige cuidados específicos após a alta hospitalar. Atualmente, a maioria das orientações relacionadas ao uso de sondas e dietas enterais é realizada de forma presencial, por meio de instruções verbais e materiais impressos.
+A alta hospitalar pode exigir cuidados específicos em casa, como medicamentos, curativos, retornos, exames e terapias. Atualmente, muitas dessas orientações são realizadas de forma presencial, por meio de instruções verbais e materiais impressos.
 
 Embora esse processo seja funcional, ele apresenta limitações importantes, como:
 
@@ -104,27 +104,27 @@ Embora esse processo seja funcional, ele apresenta limitações importantes, com
 
 • dificuldade de revisão das instruções no ambiente domiciliar
 
-• insegurança do paciente ou cuidador no manejo da sonda e da dieta
+• insegurança do paciente ou cuidador na realização dos cuidados prescritos
 
 • aumento de dúvidas e contatos telefônicos com a equipe assistencial
 
-• maior risco de erros no preparo, administração e higiene dos dispositivos
+• maior risco de erros na realização dos cuidados e no uso de materiais e dispositivos
 
 Diante desse cenário, surge a necessidade de uma ferramenta digital que permita a continuidade das orientações após a alta hospitalar, garantindo maior segurança e suporte aos pacientes e cuidadores.
 
-Foi com esse propósito que nasceu o ProAlta, um aplicativo desenvolvido para ampliar o acesso às orientações de alta em terapia nutricional.
+Foi com esse propósito que nasceu o ProAlta, um aplicativo desenvolvido para ampliar o acesso às orientações de alta e aos cuidados em casa.
 
 2. Objetivo Geral
 
-Desenvolver e implantar o ProAlta, um aplicativo digital de orientação de alta para pacientes em terapia nutricional enteral, disponibilizando conteúdo educativo validado por profissionais de saúde, com orientações claras, vídeos demonstrativos e canal estruturado para esclarecimento de dúvidas.
+Desenvolver e implantar o ProAlta, um aplicativo digital de orientação após qualquer alta hospitalar que exija cuidados em casa, disponibilizando conteúdo validado por profissionais de saúde, orientações claras, vídeos demonstrativos e canal estruturado de dúvidas.
 
 3. Objetivos Específicos
 
-• padronizar as orientações de alta em terapia nutricional e otimizar o tempo da equipe de nutrição
+• padronizar as orientações de alta e otimizar o tempo da equipe de saúde
 
 • aumentar a segurança do paciente no cuidado domiciliar
 
-• reduzir erros no manejo da sonda e na administração da dieta
+• reduzir erros na realização dos cuidados prescritos
 
 • disponibilizar conteúdo educativo acessível e revisável a qualquer momento
 
@@ -132,13 +132,13 @@ Desenvolver e implantar o ProAlta, um aplicativo digital de orientação de alta
 
 • fortalecer o vínculo entre equipe assistencial, paciente e cuidador
 
-• contribuir para a redução de complicações relacionadas ao uso da terapia enteral
+• contribuir para a redução de complicações relacionadas aos cuidados após a alta
 
 4. Público-Alvo
 
 O ProAlta será destinado a:
 
-Pacientes em uso de terapia nutricional enteral e seus cuidadores vinculados aos hospitais parceiros.
+Pacientes em alta hospitalar que precisam de cuidados em casa e seus cuidadores vinculados aos hospitais parceiros.
 
 Também poderá servir como ferramenta de apoio para:
 
@@ -154,7 +154,7 @@ O ProAlta será um aplicativo exclusivo de orientação de alta, com acesso segu
 
 O acesso poderá ser realizado por meio de QR Code individual entregue pela equipe assistencial.
 
-O aplicativo reunirá conteúdos educativos estruturados e segmentados conforme o tipo de sonda, dieta e perfil do paciente.
+O aplicativo reunirá conteúdos educativos estruturados e segmentados conforme os cuidados, as terapias e o perfil do paciente.
 
 Principais funcionalidades do ProAlta:
 
@@ -202,9 +202,9 @@ Espaço estruturado para envio de perguntas, permitindo orientação segura pela
 
 Envio de lembretes e conteúdos educativos que reforçam boas práticas no cuidado domiciliar.
 
-- Conteúdo validado por nutricionistas
+- Conteúdo validado pela equipe de saúde
 
-Todo o material educativo será elaborado e revisado por nutricionistas especializados em terapia nutricional.
+Todo o material educativo será elaborado e revisado pelos profissionais responsáveis de cada área do cuidado.
 
 6. Benefícios Esperados
 
@@ -212,7 +212,7 @@ Todo o material educativo será elaborado e revisado por nutricionistas especial
 
 Para pacientes e cuidadores
 
-• maior segurança no manejo da terapia nutricional
+• maior segurança na realização dos cuidados prescritos
 
 • possibilidade de revisar orientações sempre que necessário
 
@@ -230,7 +230,7 @@ Para os hospitais
 
 • melhoria da experiência do paciente após a alta
 
-• menor reinternação por problemas com a sonda
+• menor reinternação por dificuldades com os cuidados em casa
 
 • giro de leito mais rápido com uma orientação de alta mais ágil e efetiva.
 
@@ -338,7 +338,7 @@ Entre R$ 3.800 e R$ 9.000 por mês
 
 • nível de satisfação dos usuários
 
-• diminuição de intercorrências relacionadas ao uso inadequado da terapia nutricional
+• diminuição de intercorrências relacionadas à realização inadequada dos cuidados
 
 11. Conclusão
 
@@ -362,7 +362,7 @@ Exemplo de preços:
 
 Hospital pequeno
 
-até 50 altas enterais/ano
+até 50 altas com cuidados domiciliares/ano
 
 R$ 400 a R$ 600 / mês
 
@@ -448,11 +448,11 @@ O segredo não é vender app.
 
 É vender:
 
-Alta segura em terapia nutricional.
+Alta segura e cuidado em casa.
 
 Mensagem comercial:
 
-“O ProAlta garante continuidade da orientação nutricional após a alta hospitalar.”
+“O ProAlta garante continuidade das orientações e dos cuidados após a alta hospitalar.”
 
 Isso conversa com:
 
@@ -480,7 +480,7 @@ Não venda como app.
 
 Venda como:
 
-Programa de Alta Segura em Terapia Nutricional.
+Programa de Alta Segura e Cuidado em Casa.
 
 O ProAlta é a ferramenta.
 

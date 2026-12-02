@@ -2,7 +2,7 @@
 
 # Estrela-guia
 
-Pacientes com sonda são cuidados com segurança em casa após a alta hospitalar
+Pacientes são cuidados com segurança em casa após a alta hospitalar
 
 ## Métrica
 
