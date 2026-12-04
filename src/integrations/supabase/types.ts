@@ -127,6 +127,7 @@ export type Database = {
           hospital_id: string
           id: string
           interval_hours: number | null
+          is_active: boolean
           patient_id: string
           timezone: string
           updated_at: string
@@ -142,6 +143,7 @@ export type Database = {
           hospital_id: string
           id?: string
           interval_hours?: number | null
+          is_active?: boolean
           patient_id: string
           timezone?: string
           updated_at?: string
@@ -156,6 +158,7 @@ export type Database = {
           hospital_id?: string
           id?: string
           interval_hours?: number | null
+          is_active?: boolean
           patient_id?: string
           timezone?: string
           updated_at?: string
@@ -949,9 +952,11 @@ export type Database = {
       }
       patient_invites: {
         Row: {
+          care_plan_id: string | null
           company_id: string | null
           created_at: string
           created_by: string
+          discharge_date: string | null
           hospital_id: string | null
           id: string
           module_id: string | null
@@ -961,13 +966,16 @@ export type Database = {
           redeemed_by: string | null
           revoked_at: string | null
           revoked_by: string | null
+          template_id: string | null
           token: string
         }
         ComputedFields: never
         Insert: {
+          care_plan_id?: string | null
           company_id?: string | null
           created_at?: string
           created_by: string
+          discharge_date?: string | null
           hospital_id?: string | null
           id?: string
           module_id?: string | null
@@ -977,12 +985,15 @@ export type Database = {
           redeemed_by?: string | null
           revoked_at?: string | null
           revoked_by?: string | null
+          template_id?: string | null
           token?: string
         }
         Update: {
+          care_plan_id?: string | null
           company_id?: string | null
           created_at?: string
           created_by?: string
+          discharge_date?: string | null
           hospital_id?: string | null
           id?: string
           module_id?: string | null
@@ -992,9 +1003,17 @@ export type Database = {
           redeemed_by?: string | null
           revoked_at?: string | null
           revoked_by?: string | null
+          template_id?: string | null
           token?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "patient_invites_care_plan_id_fkey"
+            columns: ["care_plan_id"]
+            isOneToOne: false
+            referencedRelation: "care_plans"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "patient_invites_company_id_fkey"
             columns: ["company_id"]
@@ -1014,6 +1033,13 @@ export type Database = {
             columns: ["module_id"]
             isOneToOne: false
             referencedRelation: "therapy_modules"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "patient_invites_template_id_fkey"
+            columns: ["template_id"]
+            isOneToOne: false
+            referencedRelation: "care_plan_templates"
             referencedColumns: ["id"]
           },
         ]
@@ -1400,6 +1426,10 @@ export type Database = {
       can_access_patient_care: {
         Args: { _hospital_id: string; _patient_id: string }
         Returns: boolean
+      }
+      create_care_plan_from_invite: {
+        Args: { _invite_id: string; _patient_id: string }
+        Returns: string
       }
       get_invite_preview: {
         Args: { _token: string }
