@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "ProAlta — Orientação Nutricional",
+  "name": "ProAlta — Cuidados após a alta",
   "short_name": "ProAlta",
-  "description": "Orientações de alta para pacientes em terapia nutricional enteral.",
+  "description": "Orientações e cuidados prescritos pela equipe para continuar com segurança em casa após a alta hospitalar.",
   "lang": "pt-BR",
   "start_url": "/",
   "scope": "/",

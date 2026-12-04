@@ -6,7 +6,7 @@
 - [x] Validar regras e navegação; registrar limites do teste offline.
 
 ## Ampliação para cuidados pós-alta
-- [ ] Fase 1 — Reposicionamento, banco clínico, RLS e migração dos conteúdos; parar para aprovação.
+- [ ] Fase 1 — Reposicionamento, banco clínico, RLS e migração dos conteúdos; revisão concluída, aguardando aprovação.
 - [ ] Fase 2 — Plano de cuidados pelo profissional (aguarda aprovação da Fase 1).
 - [ ] Fase 3 — Tela "Hoje" para paciente e cuidador.
 - [ ] Fase 4 — Contas e convites para cuidadores.

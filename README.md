@@ -66,7 +66,7 @@ Planejamento, desenvolvimento, implantação piloto e expansão.
 
 8. Recursos Necessários
 
-Equipe responsável pela orientação nutricional que disponibilizará o aplicativo.
+Equipe multiprofissional responsável pelas orientações de alta e pelos cuidados domiciliares que disponibilizará o aplicativo.
 
  
 
@@ -342,7 +342,7 @@ Entre R$ 3.800 e R$ 9.000 por mês
 
 11. Conclusão
 
-O ProAlta representa uma evolução no modelo de orientação de alta em terapia nutricional, permitindo que pacientes e cuidadores tenham acesso contínuo a informações confiáveis e revisáveis.
+O ProAlta representa uma evolução no modelo de orientação de alta hospitalar, permitindo que pacientes e cuidadores tenham acesso contínuo a informações confiáveis e revisáveis sobre os cuidados prescritos.
 
 A solução contribui para aumentar a segurança no cuidado domiciliar, reduzir riscos assistenciais e reforçar o compromisso da instituição com qualidade, inovação e atenção centrada no paciente.
 

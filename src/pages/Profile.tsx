@@ -253,7 +253,7 @@ const Profile = () => {
 
       {/* Rodapé com versão do app */}
       <p className="mt-8 text-center text-xs text-muted-foreground">
-        ProAlta v1.0 · Orientação Nutricional
+        ProAlta v1.0 · Cuidados após a alta
       </p>
     </div>
   );

@@ -15,6 +15,13 @@
       "when": 1796225082877,
       "tag": "0001_fase1_cuidados_pos_alta",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796345316985,
+      "tag": "0002_restringir_funcao_admin_hospital",
+      "breakpoints": true
     }
   ]
 }

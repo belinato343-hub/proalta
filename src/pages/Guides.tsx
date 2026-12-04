@@ -1,6 +1,6 @@
 /**
- * Guides — Tela de seleção de orientações por tipo de sonda.
- * Exibe uma lista de categorias (Nasogástrica, Nasoenteral, Gastrostomia, Jejunostomia).
+ * Guides — Tela de seleção de orientações por necessidade de cuidado.
+ * Exibe categorias gerais e de terapias, incluindo sondas, ostomias e curativos.
  * Ao clicar, navega para a página de detalhes com o passo a passo.
  */
 
@@ -79,7 +79,7 @@ const Guides = () => {
       <p className="mb-6 text-sm text-muted-foreground animate-fade-in">
         {hasAny
           ? "Orientações personalizadas para as suas terapias"
-          : "Selecione o tipo de sonda para ver as orientações"}
+          : "Selecione um cuidado para ver as orientações passo a passo"}
       </p>
 
       {/* Lista de categorias filtradas pelas terapias do paciente */}
