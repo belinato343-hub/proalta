@@ -5,7 +5,7 @@
  */
 
 import { useEffect, useState } from "react";
-import { Search, User, MessageCircle } from "lucide-react";
+import { Search, User, MessageCircle, ClipboardList } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useUserRole } from "@/hooks/useUserRole";
 import { Input } from "@/components/ui/input";
@@ -61,7 +61,7 @@ const PatientList = () => {
       <div className="relative mb-6 max-w-md">
         <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
         <Input
-          placeholder="Buscar por nome ou tipo de sonda..."
+          placeholder="Buscar paciente..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           className="pl-10"
@@ -100,11 +100,18 @@ const PatientList = () => {
                     {patient.nome || "Paciente sem nome"}
                   </p>
                   <p className="text-xs text-muted-foreground">
-                    {patient.tipo_sonda || "Tipo de sonda não informado"}
+                    {patient.tipo_sonda ? `Sonda: ${patient.tipo_sonda}` : "Cuidados pós-alta"}
                   </p>
                 </div>
               </div>
-              {/* Botão para abrir o chat com o paciente */}
+              <div className="flex gap-2">
+              <button
+                onClick={() => navigate(`/admin/pacientes/${patient.user_id}`)}
+                className="flex items-center gap-2 rounded-lg bg-primary px-3 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors"
+              >
+                <ClipboardList className="h-4 w-4" />
+                Plano de cuidados
+              </button>
               <button
                 onClick={() => navigate(`/admin/chat?patient=${patient.user_id}`)}
                 className="flex items-center gap-2 rounded-lg bg-primary/10 px-3 py-2 text-sm font-medium text-primary hover:bg-primary/20 transition-colors"
@@ -112,6 +119,7 @@ const PatientList = () => {
                 <MessageCircle className="h-4 w-4" />
                 Chat
               </button>
+              </div>
             </div>
           ))}
         </div>

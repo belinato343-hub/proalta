@@ -5,7 +5,7 @@
  */
 
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
-import { LayoutDashboard, Users, MessageCircle, HelpCircle, LogOut, FileText, BarChart3, AlertTriangle, Package, Stethoscope, Mail, Video } from "lucide-react";
+import { LayoutDashboard, Users, MessageCircle, HelpCircle, LogOut, FileText, BarChart3, AlertTriangle, Package, Stethoscope, Mail, Video, LayoutTemplate } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "@/components/ui/sonner";
 
@@ -15,6 +15,7 @@ const sidebarItems = [
   { path: "/admin/analytics", icon: BarChart3, label: "Analytics" },
   { path: "/admin/pacientes", icon: Users, label: "Pacientes" },
   { path: "/admin/convites", icon: Mail, label: "Convites" },
+  { path: "/admin/modelos", icon: LayoutTemplate, label: "Modelos de plano" },
   { path: "/admin/modulos", icon: Package, label: "Módulos" },
   { path: "/admin/terapias", icon: Stethoscope, label: "Terapias" },
   { path: "/admin/videos", icon: Video, label: "Vídeos" },
@@ -54,7 +55,7 @@ const AdminLayout = () => {
         {/* Links de navegação do menu */}
         <nav className="flex-1 space-y-1 px-3 py-4">
           {sidebarItems.map((item) => {
-            const isActive = location.pathname === item.path;
+            const isActive = location.pathname === item.path || (item.path !== "/admin" && location.pathname.startsWith(`${item.path}/`));
             return (
               <button
                 key={item.path}

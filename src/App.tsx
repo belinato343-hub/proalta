@@ -46,6 +46,8 @@ const Modules = lazy(() => import("./pages/admin/Modules"));
 const PatientTherapies = lazy(() => import("./pages/admin/PatientTherapies"));
 const AdminInvites = lazy(() => import("./pages/admin/AdminInvites"));
 const AdminVideos = lazy(() => import("./pages/admin/AdminVideos"));
+const PatientDetail = lazy(() => import("./pages/admin/PatientDetail"));
+const CarePlanTemplates = lazy(() => import("./pages/admin/CarePlanTemplates"));
 const HomecareDashboard = lazy(() => import("./pages/homecare/HomecareDashboard"));
 const HomecarePatients = lazy(() => import("./pages/homecare/HomecarePatients"));
 const HomecareAnalytics = lazy(() => import("./pages/homecare/HomecareAnalytics"));
@@ -160,6 +162,8 @@ const App = () => (
             <Route element={<AdminRoute><AdminLayout /></AdminRoute>}>
               <Route path="/admin" element={<Dashboard />} />
               <Route path="/admin/pacientes" element={<PatientList />} />
+              <Route path="/admin/pacientes/:patientId" element={<PatientDetail />} />
+              <Route path="/admin/modelos" element={<CarePlanTemplates />} />
               <Route path="/admin/convites" element={<AdminInvites />} />
               <Route path="/admin/duvidas" element={<AdminQuestions />} />
               <Route path="/admin/chat" element={<AdminChat />} />
