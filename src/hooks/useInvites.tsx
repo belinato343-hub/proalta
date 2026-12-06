@@ -5,6 +5,7 @@
 
 import { useEffect, useState, useCallback } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import type { TablesInsert } from "@/integrations/supabase/types";
 
 export interface Invite {
   id: string;
@@ -14,6 +15,9 @@ export interface Invite {
   module_id: string | null;
   patient_name: string | null;
   notes: string | null;
+  discharge_date: string | null;
+  template_id: string | null;
+  care_plan_id: string | null;
   created_at: string;
   redeemed_at: string | null;
   revoked_at: string | null;
@@ -50,11 +54,18 @@ export const useInvites = ({ hospitalId, companyId }: Args) => {
 
   useEffect(() => { fetchInvites(); }, [fetchInvites]);
 
-  const createInvite = async (params: { patient_name?: string; module_id?: string | null; notes?: string }) => {
+  const createInvite = async (params: {
+    patient_name?: string;
+    module_id?: string | null;
+    notes?: string;
+    discharge_date?: string | null;
+    template_id?: string | null;
+  }) => {
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return { error: "Não autenticado" };
+    if (params.template_id && !params.discharge_date) return { error: "Informe a data da alta para usar um modelo" };
 
-    const payload: any = {
+    const payload: TablesInsert<"patient_invites"> = {
       created_by: user.id,
       patient_name: params.patient_name || null,
       notes: params.notes || null,
@@ -62,6 +73,8 @@ export const useInvites = ({ hospitalId, companyId }: Args) => {
     if (hospitalId) {
       payload.hospital_id = hospitalId;
       payload.module_id = params.module_id || null;
+      payload.discharge_date = params.discharge_date || null;
+      payload.template_id = params.template_id || null;
     } else if (companyId) {
       payload.company_id = companyId;
     }

@@ -5,7 +5,8 @@
  * - Lista de convites existentes com status, link copiável e botão de revogar
  */
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
 import { useInvites, type Invite } from "@/hooks/useInvites";
 import { useHospitalModules } from "@/hooks/useHospitalModules";
 import { Card } from "@/components/ui/card";
@@ -38,7 +39,21 @@ const InvitesManager = ({ hospitalId, companyId, title, description }: Props) =>
   const [patientName, setPatientName] = useState("");
   const [moduleId, setModuleId] = useState<string>("none");
   const [notes, setNotes] = useState("");
+  const [dischargeDate, setDischargeDate] = useState("");
+  const [templateId, setTemplateId] = useState("none");
+  const [templates, setTemplates] = useState<{ id: string; name: string; discharge_type: string }[]>([]);
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (!hospitalId) return;
+    supabase
+      .from("care_plan_templates")
+      .select("id, name, discharge_type")
+      .eq("hospital_id", hospitalId)
+      .eq("is_active", true)
+      .order("name")
+      .then(({ data }) => setTemplates(data ?? []));
+  }, [hospitalId]);
 
   const inviteUrl = (token: string) => `${window.location.origin}/cadastro?invite=${token}`;
 
@@ -78,6 +93,8 @@ const InvitesManager = ({ hospitalId, companyId, title, description }: Props) =>
       patient_name: patientName.trim() || undefined,
       module_id: moduleId === "none" ? null : moduleId,
       notes: notes.trim() || undefined,
+      discharge_date: dischargeDate || null,
+      template_id: templateId === "none" ? null : templateId,
     });
     setSubmitting(false);
     if (error) {
@@ -85,7 +102,7 @@ const InvitesManager = ({ hospitalId, companyId, title, description }: Props) =>
       toast.error("Erro ao gerar convite", { description: msg });
     } else {
       toast.success("Convite gerado!");
-      setPatientName(""); setModuleId("none"); setNotes("");
+      setPatientName(""); setModuleId("none"); setNotes(""); setDischargeDate(""); setTemplateId("none");
       setOpen(false);
     }
   };
@@ -149,6 +166,26 @@ const InvitesManager = ({ hospitalId, companyId, title, description }: Props) =>
                 </div>
               )}
 
+              {hospitalId && (
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="space-y-2">
+                    <Label htmlFor="dischargeDate">Data da alta <span className="text-muted-foreground">(opcional)</span></Label>
+                    <Input id="dischargeDate" type="date" value={dischargeDate} onChange={(e) => setDischargeDate(e.target.value)} />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="template">Modelo de plano <span className="text-muted-foreground">(opcional)</span></Label>
+                    <Select value={templateId} onValueChange={setTemplateId}>
+                      <SelectTrigger id="template"><SelectValue /></SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="none">Sem modelo</SelectItem>
+                        {templates.map((t) => <SelectItem key={t.id} value={t.id}>{t.name}</SelectItem>)}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <p className="text-xs text-muted-foreground sm:col-span-2">Com a data da alta, o plano de cuidados é criado automaticamente quando o paciente concluir o cadastro.</p>
+                </div>
+              )}
+
               <div className="space-y-2">
                 <Label htmlFor="notes">Observações internas <span className="text-muted-foreground">(opcional)</span></Label>
                 <Input id="notes" value={notes} onChange={(e) => setNotes(e.target.value)}
@@ -187,6 +224,8 @@ const InvitesManager = ({ hospitalId, companyId, title, description }: Props) =>
                 <p className="mt-1 truncate text-xs text-muted-foreground">
                   Token: <code className="font-mono">{inv.token.slice(0, 12)}…</code>
                   {" · "}Criado em {new Date(inv.created_at).toLocaleDateString("pt-BR")}
+                  {inv.discharge_date && <> · Alta {new Date(`${inv.discharge_date}T12:00:00`).toLocaleDateString("pt-BR")}</>}
+                  {inv.care_plan_id && <> · Plano criado</>}
                   {inv.notes && <> · {inv.notes}</>}
                 </p>
               </div>

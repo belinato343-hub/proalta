@@ -122,6 +122,16 @@ Deno.serve(async (req) => {
       .update({ redeemed_by: userId })
       .eq("id", invite.id);
 
+    // 7. Cria o plano de cuidados vinculado à alta (e ao modelo, se houver).
+    // Falha aqui não bloqueia o cadastro: a equipe pode criar o plano manualmente.
+    if (invite.hospital_id && (invite.discharge_date || invite.template_id)) {
+      const { error: planErr } = await admin.rpc("create_care_plan_from_invite", {
+        _invite_id: invite.id,
+        _patient_id: userId,
+      });
+      if (planErr) console.error("redeem-invite: falha ao criar plano", planErr.message);
+    }
+
     return json({ success: true, user_id: userId });
   } catch (e) {
     console.error("redeem-invite error", e);
