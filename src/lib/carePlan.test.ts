@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
   addDaysToDate,
-  formatScheduleWeekdays,
   getTemplateItemDates,
   normalizeFixedTime,
 } from "./carePlan";
@@ -48,7 +47,11 @@ describe("horários prescritos", () => {
     expect(() => normalizeFixedTime("25:00")).toThrow("Horário inválido");
   });
 
-  it("resume a semana completa", () => {
-    expect(formatScheduleWeekdays([0, 1, 2, 3, 4, 5, 6])).toBe("Todos os dias");
+  it("recusa segundos inexistentes", () => {
+    expect(() => normalizeFixedTime("08:30:99")).toThrow("Horário inválido");
   });
+});
+
+it("recusa uma data inexistente sem ajustar silenciosamente o mês", () => {
+  expect(() => addDaysToDate("2026-02-30", 0)).toThrow("Data inválida");
 });

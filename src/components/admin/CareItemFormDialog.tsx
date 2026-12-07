@@ -45,8 +45,8 @@ export interface CareItemDraft {
 
 const blankSchedule = (): ScheduleDraft => ({
   mode: "fixed",
-  fixedTime: "08:00",
-  intervalHours: "8",
+  fixedTime: "",
+  intervalHours: "",
   weekdays: [0, 1, 2, 3, 4, 5, 6],
 });
 
@@ -83,8 +83,8 @@ export const draftFromItem = (item: CareItem, schedules: CareSchedule[], duplica
   schedules: schedules.filter((schedule) => schedule.is_active).map((schedule) => ({
     id: duplicate ? undefined : schedule.id,
     mode: schedule.fixed_time ? "fixed" : "interval",
-    fixedTime: schedule.fixed_time?.slice(0, 5) ?? "08:00",
-    intervalHours: String(schedule.interval_hours ?? 8),
+    fixedTime: schedule.fixed_time?.slice(0, 5) ?? "",
+    intervalHours: schedule.interval_hours ? String(schedule.interval_hours) : "",
     weekdays: schedule.weekdays,
   })),
 });
@@ -170,55 +170,20 @@ const CareItemFormDialog = ({ open, onOpenChange, draft, onDraftChange, carePlan
       status: "ativo" as const,
     };
 
-    let itemId = draft.id;
-    if (itemId) {
-      const { error: updateError } = await supabase.from("care_items").update(payload).eq("id", itemId);
-      if (updateError) {
-        toast.error("Não foi possível salvar o cuidado", { description: updateError.message });
-        setSaving(false);
-        return;
-      }
-    } else {
-      const { data, error: insertError } = await supabase.from("care_items").insert(payload).select("id").single();
-      if (insertError || !data) {
-        toast.error("Não foi possível criar o cuidado", { description: insertError?.message });
-        setSaving(false);
-        return;
-      }
-      itemId = data.id;
-    }
-
-    const { data: existing } = await supabase.from("care_item_schedules").select("id").eq("care_item_id", itemId);
-    const keptIds = new Set(draft.schedules.flatMap((schedule) => schedule.id ? [schedule.id] : []));
-    const deactivateIds = (existing ?? []).filter((schedule) => !keptIds.has(schedule.id)).map((schedule) => schedule.id);
-    if (deactivateIds.length) {
-      const { error: deactivateError } = await supabase.from("care_item_schedules").update({ is_active: false }).in("id", deactivateIds);
-      if (deactivateError) {
-        toast.error("O cuidado foi salvo, mas os horários antigos não foram desativados", { description: deactivateError.message });
-        setSaving(false);
-        return;
-      }
-    }
-
-    for (const schedule of draft.schedules) {
-      const schedulePayload = {
-        care_item_id: itemId,
-        patient_id: patientId,
-        hospital_id: hospitalId,
+    const { error: saveError } = await supabase.rpc("save_care_item_with_schedules", {
+      _plan_id: carePlanId,
+      _item_id: draft.id ?? null,
+      _item: payload,
+      _schedules: draft.schedules.map((schedule) => ({
         fixed_time: schedule.mode === "fixed" ? normalizeFixedTime(schedule.fixedTime) : null,
         interval_hours: schedule.mode === "interval" ? Number(schedule.intervalHours) : null,
         weekdays: schedule.weekdays,
-        timezone: "America/Sao_Paulo",
-        is_active: true,
-      };
-      const { error: scheduleError } = schedule.id
-        ? await supabase.from("care_item_schedules").update(schedulePayload).eq("id", schedule.id)
-        : await supabase.from("care_item_schedules").insert(schedulePayload);
-      if (scheduleError) {
-        toast.error("O cuidado foi salvo, mas um horário não foi gravado", { description: scheduleError.message });
-        setSaving(false);
-        return;
-      }
+      })),
+    });
+    if (saveError) {
+      toast.error("Não foi possível salvar o cuidado e os horários", { description: saveError.message });
+      setSaving(false);
+      return;
     }
 
     toast.success(draft.id ? "Cuidado atualizado" : "Cuidado adicionado ao plano");
@@ -229,7 +194,7 @@ const CareItemFormDialog = ({ open, onOpenChange, draft, onDraftChange, carePlan
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[92vh] max-w-3xl overflow-y-auto">
+      <DialogContent className="max-h-[92vh] w-[calc(100%-2rem)] max-w-3xl overflow-y-auto">
         <DialogHeader>
           <DialogTitle>{reviewing ? "Revise antes de salvar" : draft.id ? "Editar cuidado" : "Novo cuidado"}</DialogTitle>
           <DialogDescription>Registre somente o que foi prescrito pela equipe.</DialogDescription>
@@ -303,9 +268,9 @@ const CareItemFormDialog = ({ open, onOpenChange, draft, onDraftChange, carePlan
                       </Select>
                     </div>
                     {schedule.mode === "fixed" ? (
-                      <div className="space-y-2"><Label>Horário</Label><Input type="time" className="w-36" value={schedule.fixedTime} onChange={(event) => updateSchedule(index, { fixedTime: event.target.value })} /></div>
+                      <div className="space-y-2"><Label>Horário</Label><Input aria-label="Horário prescrito" type="time" className="w-36" value={schedule.fixedTime} onChange={(event) => updateSchedule(index, { fixedTime: event.target.value })} /></div>
                     ) : (
-                      <div className="space-y-2"><Label>Intervalo (horas)</Label><Input type="number" min="1" step="1" className="w-36" value={schedule.intervalHours} onChange={(event) => updateSchedule(index, { intervalHours: event.target.value })} /></div>
+                      <div className="space-y-2"><Label>Intervalo (horas)</Label><Input aria-label="Intervalo prescrito em horas" type="number" min="1" step="1" className="w-36" value={schedule.intervalHours} onChange={(event) => updateSchedule(index, { intervalHours: event.target.value })} /></div>
                     )}
                     <Button type="button" variant="ghost" size="icon" className="ml-auto text-destructive" onClick={() => update("schedules", draft.schedules.filter((_, i) => i !== index))} aria-label="Remover horário"><Trash2 className="h-4 w-4" /></Button>
                   </div>
@@ -322,9 +287,9 @@ const CareItemFormDialog = ({ open, onOpenChange, draft, onDraftChange, carePlan
         ) : (
           <div className="space-y-4 rounded-xl border border-border bg-muted/30 p-5 text-sm">
             <div><span className="text-muted-foreground">Cuidado</span><p className="font-semibold text-foreground">{draft.title}</p><p>{ITEM_TYPE_LABELS[draft.item_type]}</p></div>
-            {draft.dose && <div><span className="text-muted-foreground">Dose e via</span><p className="font-medium text-foreground">{draft.dose}{draft.route ? ` — ${draft.route}` : ""}</p></div>}
-            {draft.location && <div><span className="text-muted-foreground">Local</span><p className="font-medium text-foreground">{draft.location}</p></div>}
-            {draft.material && <div><span className="text-muted-foreground">Materiais</span><p className="font-medium text-foreground">{draft.material}</p></div>}
+            {draft.item_type === "medicamento" && draft.dose && <div><span className="text-muted-foreground">Dose e via</span><p className="font-medium text-foreground">{draft.dose}{draft.route ? ` — ${draft.route}` : ""}</p></div>}
+            {["curativo", "retorno_consulta", "exame"].includes(draft.item_type) && draft.location && <div><span className="text-muted-foreground">Local</span><p className="font-medium text-foreground">{draft.location}</p></div>}
+            {draft.item_type === "curativo" && draft.material && <div><span className="text-muted-foreground">Materiais</span><p className="font-medium text-foreground">{draft.material}</p></div>}
             <div><span className="text-muted-foreground">Período</span><p className="font-medium text-foreground">{formatDateBR(draft.start_date)} até {draft.continuous_use ? "uso contínuo" : formatDateBR(draft.end_date)}</p></div>
             <div><span className="text-muted-foreground">Horários</span>{summary.length ? <ul className="mt-1 list-disc pl-5 text-foreground">{summary.map((item, index) => <li key={index}>{item.time} — {item.days}</li>)}</ul> : <p>Sem horários</p>}</div>
             {draft.instructions && <div><span className="text-muted-foreground">Instruções</span><p className="whitespace-pre-wrap text-foreground">{draft.instructions}</p></div>}

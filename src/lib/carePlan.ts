@@ -23,6 +23,8 @@ export const addDaysToDate = (date: string, days: number): string => {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
   if (!match || !Number.isInteger(days)) throw new Error("Data ou quantidade de dias inválida");
   const [, year, month, day] = match;
+  const original = new Date(Date.UTC(Number(year), Number(month) - 1, Number(day)));
+  if (original.toISOString().slice(0, 10) !== date) throw new Error("Data inválida");
   const value = new Date(Date.UTC(Number(year), Number(month) - 1, Number(day) + days));
   if (Number.isNaN(value.getTime())) throw new Error("Data inválida");
   return value.toISOString().slice(0, 10);
@@ -36,7 +38,7 @@ export const getTemplateItemDates = (params: {
 }) => {
   const startDate = addDaysToDate(params.dischargeDate, params.startOffsetDays);
   if (params.continuousUse) return { startDate, endDate: null };
-  if (!params.durationDays || params.durationDays < 1) {
+  if (!params.durationDays || params.durationDays < 1 || !Number.isInteger(params.durationDays)) {
     throw new Error("Informe uma duração válida ou marque uso contínuo");
   }
   return {
@@ -59,7 +61,7 @@ export const formatDateBR = (date: string | null): string => {
 export const isValidFixedTime = (value: string): boolean => {
   const match = /^(\d{2}):(\d{2})(?::\d{2})?$/.exec(value);
   if (!match) return false;
-  return Number(match[1]) >= 0 && Number(match[1]) <= 23 && Number(match[2]) >= 0 && Number(match[2]) <= 59;
+  return Number(match[1]) <= 23 && Number(match[2]) <= 59 && (value.length === 5 || Number(value.slice(6)) <= 59);
 };
 
 export const normalizeFixedTime = (value: string): string => {

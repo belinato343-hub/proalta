@@ -9,6 +9,7 @@ import { Search, User, MessageCircle, ClipboardList } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useUserRole } from "@/hooks/useUserRole";
 import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 
 /** Tipagem dos dados de um paciente */
@@ -30,7 +31,7 @@ const PatientList = () => {
 
   // Busca os pacientes do hospital ao montar o componente
   useEffect(() => {
-    if (!hospitalId) return;
+    if (!hospitalId) { setLoading(false); return; }
 
     const fetchPatients = async () => {
       const { data } = await supabase
@@ -88,7 +89,7 @@ const PatientList = () => {
           {filtered.map((patient) => (
             <div
               key={patient.id}
-              className="flex items-center justify-between rounded-xl border border-border bg-card p-4 shadow-sm transition-colors hover:border-primary/20"
+              className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-border bg-card p-4 shadow-sm transition-colors hover:border-primary/20"
             >
               {/* Dados do paciente */}
               <div className="flex items-center gap-4">
@@ -104,21 +105,21 @@ const PatientList = () => {
                   </p>
                 </div>
               </div>
-              <div className="flex gap-2">
-              <button
+              <div className="flex flex-wrap gap-2">
+              <Button
                 onClick={() => navigate(`/admin/pacientes/${patient.user_id}`)}
                 className="flex items-center gap-2 rounded-lg bg-primary px-3 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors"
               >
                 <ClipboardList className="h-4 w-4" />
                 Plano de cuidados
-              </button>
-              <button
+              </Button>
+              <Button variant="outline"
                 onClick={() => navigate(`/admin/chat?patient=${patient.user_id}`)}
                 className="flex items-center gap-2 rounded-lg bg-primary/10 px-3 py-2 text-sm font-medium text-primary hover:bg-primary/20 transition-colors"
               >
                 <MessageCircle className="h-4 w-4" />
                 Chat
-              </button>
+              </Button>
               </div>
             </div>
           ))}

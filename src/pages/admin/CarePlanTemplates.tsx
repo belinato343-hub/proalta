@@ -35,7 +35,7 @@ interface ItemDraft {
   continuous_use: boolean;
 }
 
-const blankItem = (): ItemDraft => ({ item_type: "medicamento", title: "", dose: "", route: "", location: "", material: "", instructions: "", warning_signs: "", default_start_offset_days: "0", default_duration_days: "7", continuous_use: false });
+const blankItem = (): ItemDraft => ({ item_type: "medicamento", title: "", dose: "", route: "", location: "", material: "", instructions: "", warning_signs: "", default_start_offset_days: "0", default_duration_days: "", continuous_use: false });
 
 const CarePlanTemplates = () => {
   const { hospitalId, loading: roleLoading } = useUserRole();
@@ -93,7 +93,7 @@ const CarePlanTemplates = () => {
       id: duplicate ? undefined : item.id, item_type: item.item_type, title: duplicate ? `${item.title} (cópia)` : item.title,
       dose: item.dose ?? "", route: item.route ?? "", location: item.location ?? "", material: item.material ?? "",
       instructions: item.instructions ?? "", warning_signs: item.warning_signs ?? "",
-      default_start_offset_days: String(item.default_start_offset_days), default_duration_days: String(item.default_duration_days ?? 7),
+      default_start_offset_days: String(item.default_start_offset_days), default_duration_days: item.default_duration_days ? String(item.default_duration_days) : "",
       continuous_use: item.continuous_use,
     } : blankItem());
     setItemDialog(templateId);
@@ -107,8 +107,8 @@ const CarePlanTemplates = () => {
     if (!iForm.continuous_use && (!Number.isInteger(duration) || duration < 1)) return toast.error("Informe a duração em dias ou marque uso contínuo");
     const payload = {
       template_id: itemDialog, item_type: iForm.item_type, title: iForm.title.trim(),
-      dose: iForm.dose.trim() || null, route: iForm.route.trim() || null, location: iForm.location.trim() || null,
-      material: iForm.material.trim() || null, instructions: iForm.instructions.trim() || null, warning_signs: iForm.warning_signs.trim() || null,
+      dose: iForm.item_type === "medicamento" ? iForm.dose.trim() || null : null, route: iForm.item_type === "medicamento" ? iForm.route.trim() || null : null, location: ["curativo", "retorno_consulta", "exame"].includes(iForm.item_type) ? iForm.location.trim() || null : null,
+      material: iForm.item_type === "curativo" ? iForm.material.trim() || null : null, instructions: iForm.instructions.trim() || null, warning_signs: iForm.warning_signs.trim() || null,
       default_start_offset_days: offset, default_duration_days: iForm.continuous_use ? null : duration, continuous_use: iForm.continuous_use,
       ...(iForm.id ? {} : { sort_order: items.filter((i) => i.template_id === itemDialog).length }),
     };
@@ -133,7 +133,7 @@ const CarePlanTemplates = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-start justify-between gap-4">
+      <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="mb-1 flex items-center gap-2"><LayoutTemplate className="h-5 w-5 text-primary" /><h1 className="text-2xl font-bold text-foreground">Modelos de plano</h1></div>
           <p className="text-muted-foreground">Modelos por tipo de alta para agilizar o plantão. Os itens devem refletir protocolos da equipe.</p>
@@ -181,7 +181,7 @@ const CarePlanTemplates = () => {
       })}
 
       <Dialog open={templateDialog} onOpenChange={setTemplateDialog}>
-        <DialogContent>
+        <DialogContent className="w-[calc(100%-2rem)]">
           <DialogHeader><DialogTitle>{editingTemplate ? "Editar modelo" : "Novo modelo"}</DialogTitle><DialogDescription>Defina o nome e o tipo de alta.</DialogDescription></DialogHeader>
           <div className="space-y-4">
             <div className="space-y-2"><Label htmlFor="t-name">Nome *</Label><Input id="t-name" value={tForm.name} onChange={(e) => setTForm({ ...tForm, name: e.target.value })} /></div>
@@ -194,7 +194,7 @@ const CarePlanTemplates = () => {
       </Dialog>
 
       <Dialog open={!!itemDialog} onOpenChange={(o) => !o && setItemDialog(null)}>
-        <DialogContent className="max-h-[92vh] overflow-y-auto">
+        <DialogContent className="max-h-[92vh] w-[calc(100%-2rem)] overflow-y-auto">
           <DialogHeader><DialogTitle>{iForm.id ? "Editar item do modelo" : "Novo item do modelo"}</DialogTitle><DialogDescription>As datas serão calculadas a partir da alta de cada paciente.</DialogDescription></DialogHeader>
           <div className="space-y-4">
             <div className="space-y-2"><Label>Tipo</Label>

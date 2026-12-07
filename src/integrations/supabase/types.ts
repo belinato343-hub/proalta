@@ -1451,6 +1451,15 @@ export type Database = {
       }
       is_homecare_admin_of: { Args: { _company_id: string }; Returns: boolean }
       is_hospital_admin_of: { Args: { _hospital_id: string }; Returns: boolean }
+      save_care_item_with_schedules: {
+        Args: {
+          _item: Json
+          _item_id: string
+          _plan_id: string
+          _schedules: Json
+        }
+        Returns: string
+      }
     }
     Enums: {
       app_role: "patient" | "hospital_admin" | "homecare_admin"

@@ -26,6 +26,7 @@ const CarePlanPanel = ({ patientId, hospitalId }: { patientId: string; hospitalI
   const [modules, setModules] = useState<TherapyOption[]>([]);
   const [templates, setTemplates] = useState<Template[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   const [dischargeDate, setDischargeDate] = useState(todayInSaoPaulo());
   const [templateId, setTemplateId] = useState("none");
   const [busy, setBusy] = useState(false);
@@ -34,11 +35,13 @@ const CarePlanPanel = ({ patientId, hospitalId }: { patientId: string; hospitalI
 
   const load = useCallback(async () => {
     setLoading(true);
-    const [{ data: planRow }, { data: moduleRows }, { data: templateRows }] = await Promise.all([
+    setLoadError(false);
+    const [{ data: planRow, error: planError }, { data: moduleRows, error: moduleError }, { data: templateRows, error: templateError }] = await Promise.all([
       supabase.from("care_plans").select("*").eq("patient_id", patientId).eq("hospital_id", hospitalId).eq("status", "ativo").maybeSingle(),
       supabase.from("hospital_modules").select("module:therapy_modules(id, name)").eq("hospital_id", hospitalId),
       supabase.from("care_plan_templates").select("id, name, discharge_type").eq("hospital_id", hospitalId).eq("is_active", true).order("name"),
     ]);
+    if (planError || moduleError || templateError) { setLoadError(true); setLoading(false); return; }
     setPlan(planRow);
     setModules((moduleRows ?? []).flatMap((row) => {
       const module = Array.isArray(row.module) ? row.module[0] : row.module;
@@ -46,11 +49,13 @@ const CarePlanPanel = ({ patientId, hospitalId }: { patientId: string; hospitalI
     }));
     setTemplates(templateRows ?? []);
     if (planRow) {
-      const { data: itemRows } = await supabase.from("care_items").select("*").eq("care_plan_id", planRow.id).order("status").order("start_date");
+      const { data: itemRows, error: itemError } = await supabase.from("care_items").select("*").eq("care_plan_id", planRow.id).order("status").order("start_date");
+      if (itemError) { setLoadError(true); setLoading(false); return; }
       setItems(itemRows ?? []);
       const ids = (itemRows ?? []).map((item) => item.id);
       if (ids.length) {
-        const { data: scheduleRows } = await supabase.from("care_item_schedules").select("*").in("care_item_id", ids).eq("is_active", true);
+        const { data: scheduleRows, error: scheduleError } = await supabase.from("care_item_schedules").select("*").in("care_item_id", ids).eq("is_active", true);
+        if (scheduleError) { setLoadError(true); setLoading(false); return; }
         setSchedules(scheduleRows ?? []);
       } else setSchedules([]);
     } else {
@@ -139,7 +144,7 @@ const CarePlanPanel = ({ patientId, hospitalId }: { patientId: string; hospitalI
     <div className="space-y-2">
       <Label>Modelo de plano</Label>
       <Select value={templateId} onValueChange={setTemplateId}>
-        <SelectTrigger className="w-72"><SelectValue /></SelectTrigger>
+        <SelectTrigger className="w-full sm:w-72"><SelectValue /></SelectTrigger>
         <SelectContent>
           <SelectItem value="none">Sem modelo</SelectItem>
           {templates.map((t) => <SelectItem key={t.id} value={t.id}>{t.name} — {t.discharge_type}</SelectItem>)}
@@ -149,6 +154,7 @@ const CarePlanPanel = ({ patientId, hospitalId }: { patientId: string; hospitalI
   );
 
   if (loading) return <div className="flex justify-center py-12"><div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" /></div>;
+  if (loadError) return <div role="alert" className="space-y-3 py-6"><p>Não foi possível carregar o plano de cuidados.</p><Button variant="outline" onClick={load}>Tentar novamente</Button></div>;
 
   return (
     <div className="space-y-5">
@@ -212,7 +218,7 @@ const CarePlanPanel = ({ patientId, hospitalId }: { patientId: string; hospitalI
                           </p>
                         )}
                       </div>
-                      <div className="flex gap-2">
+                      <div className="flex flex-wrap gap-2">
                         {!closed && <Button size="sm" variant="outline" className="gap-1.5" onClick={() => openEdit(item)}><Pencil className="h-3.5 w-3.5" /> Editar</Button>}
                         <Button size="sm" variant="outline" className="gap-1.5" onClick={() => openEdit(item, true)}><Copy className="h-3.5 w-3.5" /> Duplicar</Button>
                         {!closed && <Button size="sm" variant="ghost" className="gap-1.5 text-destructive" onClick={() => closeItem(item)}><Square className="h-3.5 w-3.5" /> Encerrar</Button>}

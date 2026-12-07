@@ -27,7 +27,7 @@ const PatientDetail = () => {
   const [loading, setLoading] = useState(true);
 
   const loadPatient = useCallback(async () => {
-    if (!hospitalId || !patientId) return;
+    if (!hospitalId || !patientId) { setLoading(false); return; }
     setLoading(true);
     const [{ data: profile }, { data: therapyRows }] = await Promise.all([
       supabase
@@ -58,7 +58,7 @@ const PatientDetail = () => {
     return <div className="flex justify-center py-16"><div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" /></div>;
   }
 
-  if (!patient) {
+  if (!patient || !hospitalId) {
     return (
       <Card className="p-8 text-center">
         <p className="font-medium text-foreground">Paciente não encontrado neste hospital.</p>
@@ -115,7 +115,7 @@ const PatientDetail = () => {
           </Card>
         </TabsContent>
         <TabsContent value="plan">
-          <CarePlanPanel patientId={patient.user_id} hospitalId={hospitalId!} />
+          <CarePlanPanel patientId={patient.user_id} hospitalId={hospitalId} />
         </TabsContent>
       </Tabs>
     </div>
