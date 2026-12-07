@@ -7,7 +7,8 @@
 
 ## Ampliação para cuidados pós-alta
 - [x] Fase 1 — Reposicionamento, banco clínico, RLS e migração dos conteúdos; aprovada.
-- [ ] Fase 2 — Plano de cuidados pelo profissional: implementação pronta; validação completa aguarda acesso a uma sessão de administrador, sem criação de dados clínicos de teste.
+- [x] Fase 2 — Plano de cuidados pelo profissional: implementação e testes de regras concluídos; prontuário, modelos e convite conferidos com administrador sem gravar dados fictícios.
+  - [ ] Validar gravação de uma prescrição e cadastro por convite com conteúdo real fornecido pela equipe (dados clínicos fictícios não autorizados).
 - [ ] Fase 3 — Tela "Hoje" para paciente e cuidador.
 - [ ] Fase 4 — Contas e convites para cuidadores.
 - [ ] Fase 5 — Lembretes reais por Web Push e e-mail.

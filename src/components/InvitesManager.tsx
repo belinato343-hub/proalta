@@ -137,7 +137,7 @@ const InvitesManager = ({ hospitalId, companyId, title, description }: Props) =>
           <DialogTrigger asChild>
             <Button className="gap-2"><Plus className="h-4 w-4" />Novo convite</Button>
           </DialogTrigger>
-          <DialogContent>
+          <DialogContent className="max-h-[90vh] w-[calc(100%-2rem)] overflow-y-auto">
             <DialogHeader>
               <DialogTitle>Gerar convite de cadastro</DialogTitle>
               <DialogDescription>
