@@ -539,6 +539,49 @@ export type Database = {
           },
         ]
       }
+      checklist_marks: {
+        Row: {
+          created_at: string
+          guide_step_id: string
+          hospital_id: string | null
+          id: string
+          mark_date: string
+          patient_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          guide_step_id: string
+          hospital_id?: string | null
+          id?: string
+          mark_date: string
+          patient_id?: string
+        }
+        Update: {
+          created_at?: string
+          guide_step_id?: string
+          hospital_id?: string | null
+          id?: string
+          mark_date?: string
+          patient_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "checklist_marks_guide_step_id_fkey"
+            columns: ["guide_step_id"]
+            isOneToOne: false
+            referencedRelation: "guide_steps"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "checklist_marks_hospital_id_fkey"
+            columns: ["hospital_id"]
+            isOneToOne: false
+            referencedRelation: "hospitals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       consents: {
         Row: {
           accepted_at: string
@@ -764,6 +807,7 @@ export type Database = {
       hospitals: {
         Row: {
           admin_user_id: string | null
+          contact_phone: string | null
           created_at: string
           id: string
           name: string
@@ -772,6 +816,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           admin_user_id?: string | null
+          contact_phone?: string | null
           created_at?: string
           id?: string
           name: string
@@ -779,6 +824,7 @@ export type Database = {
         }
         Update: {
           admin_user_id?: string | null
+          contact_phone?: string | null
           created_at?: string
           id?: string
           name?: string
@@ -1442,6 +1488,14 @@ export type Database = {
           valid: boolean
         }[]
       }
+      get_my_hospital_contact: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          contact_phone: string
+          hospital_id: string
+          name: string
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -1459,6 +1513,10 @@ export type Database = {
           _schedules: Json
         }
         Returns: string
+      }
+      set_hospital_contact_phone: {
+        Args: { _hospital_id: string; _phone: string }
+        Returns: undefined
       }
     }
     Enums: {
